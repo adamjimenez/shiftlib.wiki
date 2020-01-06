@@ -33,14 +33,14 @@ Shiftlib provides many useful php functions.
 
 Shiftlib provides some useful php classes. These classes are automatically loaded and available to use.
 
-[Auth](classes/auth)  
+[Auth](auth)  
 Authentication class
 
-[CMS](classes/cms)  
+[CMS](cms)  
 CMS class
 
-[Paging](classes/paging)  
+[Paging](paging)  
 Pagination Class
 
-[Shop](classes/shop)  
+[Shop](shop)  
 Ecommerce Class
