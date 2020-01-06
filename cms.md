@@ -71,25 +71,32 @@ if( isset($_POST['save']) ){
 
 # Contact form
 
-saved ){ ?>
+`<?
+//set cms section for fields and validation
+$cms->set_section('enquiries');
 
-Thanks, we will be in touch..
+//handle form submission
+if( isset($_POST['save']) ){
+    $cms->submit(true); //true to send an email notification to admin
+}
+?>
 
+<h1>Contact form</h1>
+<? if( $cms->saved ){ ?>
+<p>Thanks, we will be in touch..</p>
+<? }else{ ?>
 <form method="post" class="validate">
     <input type="hidden" name="save" value="1">
-
-get_field('name', 'placeholder="your name"');?>
-
-get_field('email', 'placeholder="your email"');?>
-
-get_field('enquiry', 'placeholder="your enquiry"');?>
-
+    <p><?=$cms->get_field('name', 'placeholder="your name"');?></p>
+    <p><?=$cms->get_field('email', 'placeholder="your email"');?></p>
+    <p><?=$cms->get_field('enquiry', 'placeholder="your enquiry"');?></p>
     <button type="submit">Submit</button>
 </form>
+<? } ?>
 
-EOD;
-
-print htmlspecialchars($str);
+<?
+//load jquery and cms.js for validation
+load_js('cms');
 ?>`
 
 ## get_field
