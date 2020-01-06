@@ -71,7 +71,7 @@ if( isset($_POST['save']) ){
 
 # Contact form
 
-`<?
+```<?
 //set cms section for fields and validation
 $cms->set_section('enquiries');
 
@@ -97,7 +97,7 @@ if( isset($_POST['save']) ){
 <?
 //load jquery and cms.js for validation
 load_js('cms');
-?>`
+?>```
 
 ## get_field
 
