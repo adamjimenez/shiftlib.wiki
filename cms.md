@@ -97,7 +97,8 @@ if( isset($_POST['save']) ){
 <?
 //load jquery and cms.js for validation
 load_js('cms');
-?>```
+?>
+```
 
 ## get_field
 
