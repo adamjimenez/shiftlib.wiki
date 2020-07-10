@@ -39,6 +39,12 @@ Similar to [PHP date function](http://uk.php.net/manual/en/function.date.php) - 
 
 An alias for the [PHP function mysql_real_escape_string](http://uk.php.net/manual/en/function.mysql-real-escape-string.php)
 
+## ends_with
+
+`bool ends_with( string $haystack, string $needle )`
+
+Returns true if $haystack ends with $needle.
+
 ## file_ext
 
 `string file_ext( string $file )`
@@ -187,6 +193,12 @@ Replaces underscores with spaces.
 `array sql_query( string $query )`
 
 Execures a sql query with error handling. Returns an associative array of rows.
+
+## starts_with
+
+`bool starts_with( string $haystack, string $needle )`
+
+Returns true if $haystack starts with $needle.
 
 ## table_exists
 
