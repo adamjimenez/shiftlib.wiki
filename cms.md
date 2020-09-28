@@ -1,6 +1,6 @@
 # CMS Class
 
-Access data from the cms sytem
+Access data from the cms system
 
 ## get
 
@@ -22,7 +22,7 @@ This will retrieve the item where ID = 1
 
 Which is equivalent to:
 
-`$news_item = $cms->get('news',array('id'=> 1));`
+`$news_item = $cms->get('news', ['id'=> 1]);`
 
 **Example #3 Retrieve by page name**
 
@@ -34,20 +34,16 @@ This will retrieve the item where page name = "latest-news"
 
 This will retrieve all items where "display = true"
 
-`$news_items = $cms->get('news',
-    array(
-        display => true
-    )
-);`
+`$news_items = $cms->get('news', [display => true]);`
 
 **Example #5 Retrieve by date**
 
-This will retrieve all items from last 30 days
+This will retrieve all items from the last 30 days
 
-`$news_items = $cms->get('news', array(
+`$news_items = $cms->get('news', [
     'date' => '-30 days',
-    'func' => array('date' => '>')
-));`
+    'func' => ['date' => '>']
+]);`
 
 ## set_section
 
@@ -64,7 +60,7 @@ Fields are validated if their required checkbox is ticked in the configure secti
 `set_section('enquiries');
 
 //handle form submission
-if( isset($_POST['save']) ){
+if(isset($_POST['save'])) {
     $cms->submit(true); //true to send an email notification to admin
 }
 ?>
@@ -77,15 +73,15 @@ if( isset($_POST['save']) ){
 $cms->set_section('enquiries');
 
 //handle form submission
-if( isset($_POST['save']) ){
+if(isset($_POST['save'])) {
     $cms->submit(true); //true to send an email notification to admin
 }
 ?>
 
 <h1>Contact form</h1>
-<?php if( $cms->saved ){ ?>
+<?php if($cms->saved) { ?>
 <p>Thanks, we will be in touch..</p>
-<?php }else{ ?>
+<?php } else { ?>
 <form method="post" class="validate">
     <input type="hidden" name="save" value="1">
     <p><?=$cms->get_field('name', 'placeholder="your name"');?></p>
@@ -113,7 +109,7 @@ $attribs are added into the field so that you can add class names and other attr
 `$cms->save();`
 
 Takes post data and uses it to save to the currently set section.  
-If an item is selected it will be updated - otherwise a new item will be created.
+If an item is selected it will be updated - otherwise, a new item will be created.
 
 ## delete_items
 
