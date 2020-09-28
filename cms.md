@@ -71,7 +71,8 @@ if( isset($_POST['save']) ){
 
 # Contact form
 
-```<?php
+```
+<?php
 //set cms section for fields and validation
 $cms->set_section('enquiries');
 
