@@ -33,6 +33,16 @@ returns the difference in days between the provided dates.
 
 Similar to [PHP date function](http://uk.php.net/manual/en/function.date.php) - but accepts date in the format of YYYY-MM-DD'. Which is the native mysql format.
 
+## email_template
+
+`email_template(string $email, string|int $subject, array $reps)`
+
+Send an email using an email template.
+$email - recipient address.
+$subject - subject or id of the email template
+$reps - an array of token names and replacements 
+e.g. To replace tokens in the email e.g. "Dear {$name},", you could use `email_template($email, $subject, ['name' => 'John']);`
+
 ## escape
 
 `string escape( string $string )`
