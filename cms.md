@@ -71,7 +71,7 @@ if( isset($_POST['save']) ){
 
 # Contact form
 
-```<?
+```<?php
 //set cms section for fields and validation
 $cms->set_section('enquiries');
 
@@ -82,9 +82,9 @@ if( isset($_POST['save']) ){
 ?>
 
 <h1>Contact form</h1>
-<? if( $cms->saved ){ ?>
+<?php if( $cms->saved ){ ?>
 <p>Thanks, we will be in touch..</p>
-<? }else{ ?>
+<?php }else{ ?>
 <form method="post" class="validate">
     <input type="hidden" name="save" value="1">
     <p><?=$cms->get_field('name', 'placeholder="your name"');?></p>
@@ -92,9 +92,9 @@ if( isset($_POST['save']) ){
     <p><?=$cms->get_field('enquiry', 'placeholder="your enquiry"');?></p>
     <button type="submit">Submit</button>
 </form>
-<? } ?>
+<?php } ?>
 
-<?
+<?php
 //load jquery and cms.js for validation
 load_js('cms');
 ?>
