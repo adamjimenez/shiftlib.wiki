@@ -41,7 +41,7 @@ Send an email using an email template.
 $email - recipient address.
 $subject - subject or id of the email template
 $reps - an array of token names and replacements 
-e.g. To replace tokens in the email e.g. "Dear {$name},", you could use `email_template($email, $subject, ['name' => 'John']);`
+e.g. To replace tokens in the email "Dear {$name},", you could use `email_template($email, $subject, ['name' => 'John']);`
 
 ## escape
 
