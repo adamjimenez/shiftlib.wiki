@@ -4,10 +4,6 @@ Sites developed and hosted by ShiftCreate access a core library of components ca
 
 So what does this mean for you?
 
-### Proactive support
-
-ShiftLib enables us to proactively support your website. When certain script errors occur or pages are not found we are automatically notified and can fix the problem behind the scenes before anyone else notices. This can also lead to improved...  
-
 ### Security
 
 Notifications of errors can enable us to see if anybody is trying to hack your website. We can then take appropriate measures. Updates to the library may also include security fixes to further keep the hackers at bay.  
