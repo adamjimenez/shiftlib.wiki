@@ -93,7 +93,7 @@ load_js('cms');
 
 In order to use recaptcha v3 you will need to do the following:
 
-1. add the keys to the configure area.
+1. add the [recaptcha keys](https://www.google.com/recaptcha/admin/create) to the configure area.
 2. load the recaptcha script e.g.
 
 ```
