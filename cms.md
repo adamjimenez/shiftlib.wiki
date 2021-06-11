@@ -57,14 +57,6 @@ This will create a form, validate and submit.
 
 Fields are validated if their required checkbox is ticked in the configure section.
 
-`set_section('enquiries');
-
-//handle form submission
-if(isset($_POST['save'])) {
-    $cms->submit(true); //true to send an email notification to admin
-}
-?>
-
 # Contact form
 
 ```
@@ -95,6 +87,23 @@ if(isset($_POST['save'])) {
 //load jquery and cms.js for validation
 load_js('cms');
 ?>
+```
+
+### recaptchav3
+
+In order to use recaptcha v3 you will need to do the following:
+
+1. add the keys to the configure area.
+2. load the recaptcha script e.g.
+
+```
+<?php load_js(['cms', 'recaptchav3']); ?>
+```
+
+3. enable the recaptchav3 parameter
+
+```
+$cms->submit(['recaptchav3'=>true, 'notify'=>true]);
 ```
 
 ## get_field
