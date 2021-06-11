@@ -105,6 +105,7 @@ In order to use recaptcha v3 you will need to do the following:
 ```
 $cms->submit(['recaptchav3'=>true, 'notify'=>true]);
 ```
+4. In order to record the spam score, the section should include a decimal field called "score".
 
 ## get_field
 
