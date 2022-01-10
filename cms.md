@@ -4,7 +4,9 @@ Access data from the cms system
 
 ## get
 
-`array $cms->get( string $section, mixed $conditions=NULL, int $num_results=NULL, string $order=NULL, bool $asc=true, string $prefix=null )`
+```php
+array $cms->get( string $section, mixed $conditions=NULL, int $num_results=NULL, string $order=NULL, bool $asc=true, string $prefix=null )
+```
 
 This is used for pulling content from the CMS example:
 
@@ -12,42 +14,56 @@ This is used for pulling content from the CMS example:
 
 This will retrieve all items from the cms section called "news" order by date (newest first).
 
-`$news_items = $cms->get('news', null, null, 'date', false);`
+```php
+$news_items = $cms->get('news', null, null, 'date', false);
+```
 
 **Example #2 Retrieve specific item**
 
 This will retrieve the item where ID = 1
 
-`$news_item = $cms->get('news', 1);`
+```php
+$news_item = $cms->get('news', 1);
+```
 
 Which is equivalent to:
 
-`$news_item = $cms->get('news', ['id'=> 1]);`
+```php
+$news_item = $cms->get('news', ['id'=> 1]);
+```
 
 **Example #3 Retrieve by page name**
 
 This will retrieve the item where page name = "latest-news"
 
-`$news_item = $cms->get('news', 'latest-news');`
+```php
+$news_item = $cms->get('news', 'latest-news');
+```
 
 **Example #4 Search**
 
 This will retrieve all items where "display = true"
 
-`$news_items = $cms->get('news', [display => true]);`
+```php
+$news_items = $cms->get('news', [display => true]);
+```
 
 **Example #5 Retrieve by date**
 
 This will retrieve all items from the last 30 days
 
-`$news_items = $cms->get('news', [
+```php
+$news_items = $cms->get('news', [
     'date' => '-30 days',
     'func' => ['date' => '>']
-]);`
+]);
+```
 
 ## set_section
 
-`$cms->set_section(string $section, int $id=null, array $editable_fields );`
+```php
+$cms->set_section(string $section, int $id=null, array $editable_fields );
+```
 
 This sets the current section - this is required before displaying fields or saving data.
 
@@ -59,7 +75,7 @@ Fields are validated if their required checkbox is ticked in the configure secti
 
 # Contact form
 
-```
+```php
 <?php
 //set cms section for fields and validation
 $cms->set_section('enquiries');
@@ -96,33 +112,39 @@ In order to use recaptcha v3 you will need to do the following:
 1. add the [recaptcha keys](https://www.google.com/recaptcha/admin/create) to the configure area.
 2. load the recaptcha script e.g.
 
-```
+```php
 <?php load_js(['cms', 'recaptchav3']); ?>
 ```
 
 3. enable the recaptchav3 parameter
 
-```
+```php
 $cms->submit(['recaptchav3'=>true, 'notify'=>true]);
 ```
 4. In order to record the spam score, the section should include a decimal field called "score".
 
 ## get_field
 
-`$cms->get_field( string $name, string $attribs='' );`
+```php
+$cms->get_field( string $name, string $attribs='' );
+```
 
 This outputs a form field like a text input box or a rich text area.  
 $attribs are added into the field so that you can add class names and other attributes.
 
 ## save
 
-`$cms->save();`
+```php
+$cms->save();
+```
 
 Takes post data and uses it to save to the currently set section.  
 If an item is selected it will be updated - otherwise, a new item will be created.
 
 ## delete_items
 
-`$cms->delete_items( string $section, mixed $items );`
+```php
+$cms->delete_items( string $section, mixed $items );
+```
 
 Deletes a single id or an array of ids from the provided CMS section.
