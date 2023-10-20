@@ -6,7 +6,7 @@ tpl format is a templating system and core component of ShiftLibrary. It has bee
 
 *   Designer and developer friendly
 *   Dreamweaver friendly
-*   Human readable urls
+* Human-readable urls
 *   Files are more organised
 *   Less repeated code
 *   SEO benefits like: Auto page titles / Auto sitemap
@@ -95,10 +95,11 @@ You may need to display a page without having it pulled into template.php at all
 For example you might have a popup window or an iframe.  
 To prevent the page being pulled into template.php add the following to the bottom of the template:
 
-<pre class="brush: php; gutter: false;"><?php
+```php
+<?php
 $use_template=false;
 ?>
-</pre>
+```
 
 This works because the page template is executed before template.php itself.
 
@@ -111,28 +112,32 @@ The content of the h1 tag can then be used in the page title.
 
 You can add it to your template page like so:  
 
-<pre class="brush: php; gutter: false;"><title>My site | <?=$title ? $title : 'default page title';?></title>
-</pre>
+```php
+<title>My site | <?=$title ? $title : 'default page title';?></title>
+```
 
 The default title is used when the included page does not contain a h1 tag.  
 
 These titles can be over-rided on a per-page basis by defining $title at the top of the include.  
 e.g.
 
-<pre class="brush: php; gutter: false;">    <? $title='Use this title instead'; ?>
-</pre>
+```php
+<?php $title='Use this title instead'; ?>
+```
 
 ## AJAX libraries
 
 You can include popular AJAX libraries using the following code:
 
-<pre class="brush: php; gutter: false;"><? load_js('jquery'); ?>
-</pre>
+```php
+<?=load_js('jquery'); ?>
+```
 
 Or for more than one:
 
-<pre class="brush: php; gutter: false;"><? load_js(array('jquery','swfobject')); ?>
-</pre>
+```php
+<?=load_js(array('jquery','swfobject')); ?>
+```
 
 This should be placed in the head section of template.php.  
 Where supported the libraries will be loaded via a CDN (content delivery network), resulting in faster loading.  
@@ -175,8 +180,9 @@ It contains custom functions specific to the site.
 
 You can display how long it took the page to load (without scripts/ images) by adding the following php code anywhere in your template:
 
-<pre class="brush: php; gutter: false;">    <? $show_load_time=true; ?>
-</pre>
+```php
+    <?php $show_load_time=true; ?>
+```
 
 ## 404 error page
 
@@ -191,34 +197,34 @@ This can be useful when working with a database-driven page that returns no resu
 
 ## Reserved php variables
 
-$include_content  
+`$include_content`
 Parsed content of the included template.  
 
-$title  
+`$title`
 The content of the first H1 tag found in the included template.  
 
-$auth  
+`$auth`
 An authentication class used to allow users to log into the website.  
 
-$request  
+`$request`
 The page request URI.
 
-$current_tab  
+`$current_tab`
 The first item from the sections array  
 
-$trigger_404  
+`$trigger_404`
 A boolean that when set to true displays a 404 message.
 
-$sections  
-The URI broken into an array separated by '/'  
+`$sections`
+The URI split into an array separated by '/'  
 
-$show_load_time  
+`$show_load_time`
 A boolean that when set to true displays the page load time.
 
 ## Reserved page names
 
-admin  
+`admin`
 The admin system
 
-logout  
+`logout`
 Logs a user out of the system and then redirects to the home page.
