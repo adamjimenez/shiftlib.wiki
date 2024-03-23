@@ -1,6 +1,6 @@
 # CMS Class
 
-Access data from the cms system
+Access data from the GenieAdmin
 
 ## get
 
