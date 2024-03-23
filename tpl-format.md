@@ -1,12 +1,11 @@
 # tpl format crash course
 
-tpl format is a templating system and core component of ShiftLibrary. It has been built from the ground up and structured with both designers and developers in mind. Designers are not expected to be coders but should know their way around HTML.
+tpl format is a templating system and core component of ShiftLib.
 
 ## Key advantages of tpl format
 
 *   Designer and developer friendly
-*   Dreamweaver friendly
-* Human-readable urls
+*   Human-readable urls
 *   Files are more organised
 *   Less repeated code
 *   SEO benefits like: Auto page titles / Auto sitemap
@@ -15,7 +14,8 @@ tpl format is a templating system and core component of ShiftLibrary. It has bee
 
 ## tpl format folder structure
 
-<pre>root ----
+```
+root ----
 	|
 	---- _inc
 	|
@@ -24,10 +24,10 @@ tpl format is a templating system and core component of ShiftLibrary. It has bee
 	---- _tpl
 		|
 		----- template.php
-</pre>
+```
 
 **_inc** folder contains configuration files: namely config.php and custom.php.  
-**_lib** folder is linked to a collection of shared libraries.  
+**_lib** folder is where the shiftlib core files reside.  
 **_tpl** folder is where all the templates go.  
 **template.php** is the main template file.
 
@@ -42,7 +42,7 @@ Webpages from the same website tend to share a lot of the same content. Most web
 
 Adding pages is simple. Just create a file in the template folder e.g. about.php. The file extension is always php. Populate the new file with the unique content. The unique content is the middle part of the page and should not contain any <html> or <body> tags.
 
-You can now access this page from **http://<your-domain>/about**  
+You can now access this page from **https://<your-domain>/about**  
 And link to this page like so: **<a href="about">about us</a>**  
 note the absence of .php
 
@@ -50,7 +50,8 @@ To create an index page you should call the file **index.php**
 
 You can also create folders within the _tpl folder. So you could create a folder called **news**. And within that you could have an index page and an article page.
 
-<pre>root ----
+```
+root ----
 	|
 	---- _tpl
 		|
@@ -61,7 +62,7 @@ You can also create folders within the _tpl folder. So you could create a folder
 		|	----- index.php
 		|
 		----- template.php
-</pre>
+```
 
 These new pages would be accessed like so:
 
@@ -72,7 +73,8 @@ http://<your-domain>/news/
 
 In the above example you could also have a completely separate template for the news section. e,g,
 
-<pre>root ----
+```
+root ----
 	|
 	---- _tpl
 		|
@@ -85,7 +87,7 @@ In the above example you could also have a completely separate template for the 
 		|	----- **template.php**
 		|
 		----- template.php
-</pre>
+```
 
 In this case the template.php in the news folder will be used instead of the one in the root.
 
@@ -97,15 +99,42 @@ To prevent the page being pulled into template.php add the following to the bott
 
 ```php
 <?php
-$use_template=false;
+exit;
 ?>
 ```
 
 This works because the page template is executed before template.php itself.
 
+## Catchers
+
+Catchers are used to route all nested paths to one file e.g. we can create one catcher to serve all these URLs.
+`news/article1`
+`news/article2`
+`news/article3`
+
+To create a catcher, use the file extension `.catcher.php`.
+
+e.g.
+
+```
+root ----
+	|
+	---- _tpl
+		|
+		----- news.catcher.php
+```
+
+Then within our catcher file we can get the URL information from the `$sections` array e.g.
+```php
+$sections = [
+    0 => "news",
+    1 => "article1"
+]
+```
+
 ## Auto page titles
 
-Unique page titles are inportant as they are used by search engines, bookmarks and tabs.
+Unique page titles are important as they are used by search engines, bookmarks and tabs.
 
 templates are automatically scanned for the first heading tag e.g: **<h1>page title</h1>**.  
 The content of the h1 tag can then be used in the page title.  
@@ -113,7 +142,7 @@ The content of the h1 tag can then be used in the page title.
 You can add it to your template page like so:  
 
 ```php
-<title>My site | <?=$title ? $title : 'default page title';?></title>
+<title><?=$title ? $title : 'default page title';?></title>
 ```
 
 The default title is used when the included page does not contain a h1 tag.  
@@ -125,46 +154,10 @@ e.g.
 <?php $title='Use this title instead'; ?>
 ```
 
-## AJAX libraries
-
-You can include popular AJAX libraries using the following code:
-
-```php
-<?=load_js('jquery'); ?>
-```
-
-Or for more than one:
-
-```php
-<?=load_js(array('jquery','swfobject')); ?>
-```
-
-This should be placed in the head section of template.php.  
-Where supported the libraries will be loaded via a CDN (content delivery network), resulting in faster loading.  
-The following AJAX options are supported:
-
-*   jquery
-*   prototype
-*   extjs
-*   lightbox
-*   scriptaculous
-*   swfobject
-
-Dependencies are automatically worked out. So for example if you include lightbox - it will automatically load prototype and scriptaculous as well.  
-It will load the latest versions of the libraries.
-
 ## Sitemaps
 
 An XML sitemap is automatically generated and can be sunmitted to google.  
-It is located here: **http://<your-domain>/sitemap.xml**
-
-## Forced www
-
-By default ShiftLib will 301 redirect the non-www address to www.
-
-e.g. example.com will be redirected to www.example.com.
-
-This is to prevent duplicate content issues in search engines - as well as prevent cookie problems.
+It is located here: **https://<your-domain>/sitemap.xml**
 
 ## config.php
 
@@ -176,22 +169,15 @@ It contains the site configuration including database login details and the defa
 This file is located in the _inc folder.  
 It contains custom functions specific to the site.
 
-## Page load time
-
-You can display how long it took the page to load (without scripts/ images) by adding the following php code anywhere in your template:
-
-```php
-    <?php $show_load_time=true; ?>
-```
-
 ## 404 error page
 
 A 404 error page will be displayed if a template is not found. You can create your own custom 404 page by creating a file called 404.php in the template directory.
 
 You can programatically force a 404 error by adding the following php code:
 
-<pre class="brush: php; gutter: false;">    <? $trigger_404=true; ?>
-</pre>
+```php
+<?php $trigger_404=true; ?>
+```
 
 This can be useful when working with a database-driven page that returns no results.
 
@@ -221,10 +207,10 @@ The URI split into an array separated by '/'
 `$show_load_time`
 A boolean that when set to true displays the page load time.
 
-## Reserved page names
+## Reserved URI
 
-`admin`
+`/admin`
 The admin system
 
-`logout`
+`/logout`
 Logs a user out of the system and then redirects to the home page.
