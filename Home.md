@@ -1,24 +1,11 @@
 # ShiftLib: A CMS and PHP framework
 
-Sites developed and hosted by ShiftCreate access a core library of components called [ShiftLib](//lib.shiftcreate.com/). The library contains popular open source libraries such as jQuery and Lightbox as well as ShiftCreate modules including [CMS](//cms.shiftcreate.com/) and template system.
-
-So what does this mean for you?
-
-### Security
-
-Notifications of errors can enable us to see if anybody is trying to hack your website. We can then take appropriate measures. Updates to the library may also include security fixes to further keep the hackers at bay.  
-
-### Features
-
-From time to time we will introduce new features into the library as well as refining existing ones. This will make systems we develop even more functional and  robust.  
-
-### Accessibility
-
-By keeping the libraries up-to-date we ensure that the key components of your website will always work well in the latest and greatest browsers.
+ShiftLib is a PHP framework which provides routing, authentication and CMS capabilities via GenieAdmin.
+It can be used to build websites or APIs for front-ends built in something other than PHP.
 
 ## tpl format
 
-tpl format is a templating system and core component of ShiftLibrary. It has been built from the ground up and structured with both designers and developers in mind. Designers are not expected to be coders but should know their way around HTML. Learn more with the [tpl format crash course](tpl-format).
+tpl format is a template/ routing system and core component of ShiftLib. It has been built from the ground up and structured with both designers and developers in mind. Designers are not expected to be coders but should know their way around HTML. Learn more with the [tpl format crash course](tpl-format).
 
 ## Functions
 
