@@ -107,7 +107,7 @@ Returns a thumbnail link
 
 This will show a 320x240 thumbnail for the specified image.
 
-`<?=image($v['image'], 320, 240 'class="image"');?>`
+`<?=image($v['image'], 320, 240, 'class="image"');?>`
 
 ## is_alphanumeric
 
