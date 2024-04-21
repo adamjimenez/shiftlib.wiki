@@ -1,4 +1,4 @@
-ShiftLib can handle form validation and submission via AJAX.
+ShiftLib can facilitate form validation and submission via AJAX.
 For this example we have a table called enquiries which has `id`, `date`, `name`, `email` and `enquiry` fields.
 The `name`, `email` and `enquiry` fields have been marked as required in the admin system.
 
