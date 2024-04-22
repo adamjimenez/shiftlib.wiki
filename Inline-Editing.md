@@ -1,5 +1,7 @@
 Inline editing can be added so that site admins can edit content on the front-end itself. When enabled a floating wrench icon 🔧 will appear on editable pages which can be clicked to trigger the editor.
 
+![inline-editing](https://github.com/adamjimenez/shiftlib/assets/573192/007c91b4-d675-4bf1-b022-a1d8fbd4b658)
+
 In order to set this up we need to add the following to our frontend template:
 
 ```php
