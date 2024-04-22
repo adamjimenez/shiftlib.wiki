@@ -1,5 +1,7 @@
 Inline editing can be expanded so that fields are defined within the page itself. When enabled a floating wrench icon 🔧 will appear on editable pages which can be clicked to trigger the editor.
 
+![multipage](https://github.com/adamjimenez/shiftlib/assets/573192/a75f71be-d33e-46e8-aa53-85f245c68e03)
+
 This is an example of a front-end catcher template, let's call it `pages.catcher.php`.
 
 ```php
