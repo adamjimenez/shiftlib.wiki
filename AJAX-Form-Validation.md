@@ -1,4 +1,7 @@
 ShiftLib can facilitate form validation and submission via AJAX.
+
+![form validation](https://github.com/adamjimenez/shiftlib/assets/573192/4e3c5753-f8b7-4a04-85ac-6594030bf74b)
+
 For this example we have a table called enquiries which has `id`, `date`, `name`, `email` and `enquiry` fields.
 The `name`, `email` and `enquiry` fields have been marked as required in the admin system.
 
