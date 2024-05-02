@@ -98,7 +98,7 @@ We can then nvoke the carousel component as follows:
 require('_inc/blocks/carousel.php');
 
 $page_data = $cms->get_page();
-$meta = $page_data['content'];
+$meta = $page_data['meta'];
 ?>
 
 <div sl-name="main" sl-type="block">
