@@ -13,20 +13,18 @@ $content = $page_data['content'];
 <div class="container">
 	<div class="row">
 		<div class="col-8">
-			<div>
-				<div sl-name="logo" sl-type="upload">
-					<?=image($content['logo']); ?>
-				</div>
+			<div sl-name="logo" sl-type="upload">
+				<?=image($content['logo']); ?>
+			</div>
 
-				<h1>
-					<div sl-name="heading" sl-type="heading">
-						<?=$content['heading']; ?>
-					</div>
-				</h1>
-
-				<div sl-name="copy" sl-type="editor">
-					<?=$content['copy']; ?>
+			<h1>
+				<div sl-name="heading" sl-type="heading">
+					<?=$content['heading']; ?>
 				</div>
+			</h1>
+
+			<div sl-name="copy" sl-type="editor">
+				<?=$content['copy']; ?>
 			</div>
 		</div>
 	</div>
