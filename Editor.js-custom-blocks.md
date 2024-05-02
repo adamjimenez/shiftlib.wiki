@@ -77,15 +77,19 @@ $cms->register_block_handler([
 The `$cms->register_block_handler` method takes the following arguments.
 
 `name`
+
 The name of the block.
 
 `render`
+
 Custom render function should return a HTML string.
 
 `setup`
+
 Should output any scripts needed to load the editor.js plugin.
 
 `config`
+
 Any config data which should be passed to the plugin when initialised.
 
 We can then nvoke the carousel component as follows:
