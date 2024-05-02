@@ -76,11 +76,15 @@ Single-line text field with formatting
 
 `copy`
 
-Rich text editor
+TinyMCE Rich text editor
 
 `upload`
 
 File upload
+
+`block`
+
+Editor.js block editor
 
 
 
