@@ -44,18 +44,17 @@ $cms->register_block_handler([
 			return;
 		}
 		
-		var glide = new Glide(".glide",
-			{
-				type: "carousel",
-				gap: 80,
-				perView: 3,
-				perSwipe: '|',
-				breakpoints: {
-					800: {
-						perView: 1
-					}
+		var glide = new Glide(".glide", {
+			type: "carousel",
+			gap: 80,
+			perView: 3,
+			perSwipe: '|',
+			breakpoints: {
+				800: {
+					perView: 1
 				}
-			}).mount();
+			}
+		}).mount();
 	});
 </script>
 
