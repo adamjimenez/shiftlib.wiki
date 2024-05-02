@@ -16,11 +16,11 @@ $cms->register_block_handler([
 		<?php
 		foreach ($data as $v):
 		?>
-		<li class="glide__slide" sl-name="slides[<?=$k; ?>]">
-			<img src="<?=$v['url'];?>">
-	        <h3><?=$v['thumbnails'];?></h3>
-			<div><?=$v['caption'];?></div>
-		</li>
+			<li class="glide__slide" sl-name="slides[<?=$k; ?>]">
+				<img src="<?=$v['url'];?>">
+	        		<h3><?=$v['thumbnails'];?></h3>
+				<div><?=$v['caption'];?></div>
+			</li>
 		<?php
 		endforeach;
 		?>
