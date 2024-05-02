@@ -7,24 +7,24 @@ This is an example of a front-end catcher template, let's call it `pages.catcher
 ```php
 <?php
 $page_data = $cms->get_page();
-$content = $page_data['meta'];
+$meta = $page_data['meta'];
 ?>
 
 <div class="container">
 	<div class="row">
 		<div class="col-8">
 			<div sl-name="logo" sl-type="upload">
-				<?=image($content['logo']); ?>
+				<?=image($meta['logo']); ?>
 			</div>
 
 			<h1>
 				<div sl-name="heading" sl-type="heading">
-					<?=$content['heading']; ?>
+					<?=$meta['heading']; ?>
 				</div>
 			</h1>
 
 			<div sl-name="copy" sl-type="editor">
-				<?=$content['copy']; ?>
+				<?=$meta['copy']; ?>
 			</div>
 		</div>
 	</div>
