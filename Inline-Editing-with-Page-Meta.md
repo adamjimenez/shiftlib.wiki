@@ -84,7 +84,7 @@ File upload
 
 `block`
 
-Editor.js block editor
+[Editor.js](https://editorjs.io/) block editor
 
 
 
