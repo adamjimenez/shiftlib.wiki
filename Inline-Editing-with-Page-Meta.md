@@ -7,7 +7,7 @@ This is an example of a front-end catcher template, let's call it `pages.catcher
 ```php
 <?php
 $page_data = $cms->get_page();
-$content = $page_data['content'];
+$content = $page_data['meta'];
 ?>
 
 <div class="container">
